@@ -1,0 +1,55 @@
+===== xcat_new 线上只读 schema inventory 2026-12-14 22:58:50 CST =====
+库版本:
+16.16 (Debian 16.16-1.pgdg13+1)
+是否有 alembic_version:
+
+===== 表 + 行数(只读 count) =====
+           table            | approx_rows 
+----------------------------+-------------
+ account_position_snapshots |           0
+ activation_events          |           0
+ activation_nonces          |           0
+ admin_actions              |           5
+ admin_users                |           1
+ agent_commissions          |           0
+ agent_profiles             |           0
+ broker_account_identities  |           0
+ f3_credential_issues       |           0
+ orders                     |           0
+ payment_address_cursors    |           1
+ payment_gas_jobs           |           0
+ payment_intents            |           0
+ payment_operation_events   |           0
+ payment_scan_checkpoints   |         476
+ payment_scan_cursors       |           1
+ payment_scan_events        |          80
+ payment_scan_resolutions   |           0
+ payment_status_events      |           0
+ payment_sweep_jobs         |           0
+ payment_transfers          |           0
+ plans                      |           1
+ promotion_versions         |           0
+ risk_events                |           0
+ settlement_config_versions |           0
+ settlement_records         |           0
+ signal_account_meta        |           1
+ signal_deals               |          24
+ signal_entitlements        |           1
+ subscriptions              |           1
+ users                      |           2
+ wallet_ledger              |           0
+ wallets                    |           0
+(33 rows)
+
+===== 触发器清单(含启用状态) =====
+                tgname                 |          tbl          | tgenabled 
+---------------------------------------+-----------------------+-----------
+ trg_f3_cred_no_delete                 | f3_credential_issues  | A
+ trg_f3_cred_no_truncate               | f3_credential_issues  | A
+ trg_f3_cred_no_update                 | f3_credential_issues  | A
+ trg_payment_scan_events_append_only   | payment_scan_events   | O
+ trg_payment_scan_events_no_truncate   | payment_scan_events   | O
+ trg_payment_status_events_append_only | payment_status_events | O
+ trg_payment_status_events_no_truncate | payment_status_events | O
+(7 rows)
+
